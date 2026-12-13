@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F6F4">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+  <title>PoliSocioLAB — Facultad de Ciencias Políticas y Sociología (UGR)</title>
+  <meta name="description" content="PoliSocioLAB, Facultad de Ciencias Políticas y Sociología de la Universidad de Granada. Acceso directo al portal de reservas de laboratorios.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link visually-hidden">Saltar al contenido principal</a>
+
+  <canvas id="chamberCanvas" class="chamber-canvas" aria-hidden="true"></canvas>
+
+  <div class="frame">
+    <header class="frame-top">
+      <a
+        class="faculty-lockup"
+        href="https://polisocio.ugr.es/"
+        target="_blank"
+        rel="noopener"
+      >
+        <img
+          class="faculty-mark"
+          src="assets/favicon.png"
+          width="36"
+          height="36"
+          alt=""
+        >
+        <span class="faculty-text">
+          <span class="faculty-name">Facultad de Ciencias Políticas y Sociología</span>
+          <span class="faculty-ugr">Universidad de Granada</span>
+        </span>
+      </a>
+
+      <button type="button" id="motionToggle" class="motion-toggle">Pausar</button>
+    </header>
+
+    <main id="mainContent" class="frame-bottom" tabindex="-1">
+      <h1 class="wordmark" translate="no">PoliSocioLAB</h1>
+
+      <nav class="actions" aria-label="Accesos directos">
+        <a
+          class="link-official"
+          href="https://polisocio.ugr.es/investigacion/polisociolab"
+          target="_blank"
+          rel="noopener"
+        >
+          <span translate="no">polisocio.ugr.es</span>
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+            <path d="M6 3h7v7"/>
+            <path d="M13 3 5 11"/>
+          </svg>
+        </a>
+
+        <a class="cta-reservas" href="https://polisociolab.github.io/reservas/">
+          <span>Ir a reservas</span>
+          <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true">
+            <path d="M3.5 9h10.5"/>
+            <path d="M9.5 4.5 14 9l-4.5 4.5"/>
+          </svg>
+        </a>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>
