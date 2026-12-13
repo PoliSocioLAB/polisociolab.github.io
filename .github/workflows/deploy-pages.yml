@@ -35,8 +35,8 @@ jobs:
         if: inputs.gestion_temporal
         run: |
           mkdir gestion
-          cp -R .fuente/web/{assets,vendor,*.js,styles.css,admin.html,calendario.html,favicon.ico} gestion/
-          sed -i 's|href="index.html"|href="/reservas/index.html"|g' gestion/*.html
+          cp -R .fuente/web/{assets,vendor,admin.js,calendar-layout.js,calendar-picker.js,calendario.js,config.js,google-auth.js,shared.js,system-status.js,styles.css,admin.html,calendario.html,favicon.ico} gestion/
+          sed -i 's|href="index.html"|href="/reservas/index.html"|g;s|href="privacidad.html"|href="/reservas/privacidad.html"|g' gestion/*.html
           mv .fuente "$RUNNER_TEMP/reservas"
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
