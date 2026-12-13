@@ -17,23 +17,72 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
   --font-sans: "Schibsted Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --paper: #F6F6F4;
-  --surface: #FFFFFF;
-  --ink: #141619;
-  --muted: #525760;
-  --rule: #D6D8DC;
-  --rule-strong: #898F99;
+  --paper: light-dark(#F6F6F4, #0F1216);
+  --surface: light-dark(#FFFFFF, #181D24);
+  --ink: light-dark(#141619, #EEF1F6);
+  --muted: light-dark(#525760, #9BA5B5);
+  --rule: light-dark(#D6D8DC, #2D3542);
+  --rule-strong: light-dark(#898F99, #5F6A7D);
 
-  --brand: #B84408;
-  --brand-hover: #963605;
+  --brand: light-dark(#B84408, #C4490A);
+  --brand-hover: light-dark(#963605, #A83C06);
   --brand-fg: #FFFFFF;
+  --focus-ring: light-dark(#B84408, #F78C46);
 
   --edge: clamp(1.25rem, 0.7rem + 2.4vw, 3rem);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@supports not (color: light-dark(white, black)) {
+  :root {
+    --paper: #F6F6F4;
+    --surface: #FFFFFF;
+    --ink: #141619;
+    --muted: #525760;
+    --rule: #D6D8DC;
+    --rule-strong: #898F99;
+    --brand: #B84408;
+    --brand-hover: #963605;
+    --focus-ring: #B84408;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+      --paper: #0F1216;
+      --surface: #181D24;
+      --ink: #EEF1F6;
+      --muted: #9BA5B5;
+      --rule: #2D3542;
+      --rule-strong: #5F6A7D;
+      --brand: #C4490A;
+      --brand-hover: #A83C06;
+      --focus-ring: #F78C46;
+    }
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    --paper: #0F1216;
+    --surface: #181D24;
+    --ink: #EEF1F6;
+    --muted: #9BA5B5;
+    --rule: #2D3542;
+    --rule-strong: #5F6A7D;
+    --brand: #C4490A;
+    --brand-hover: #A83C06;
+    --focus-ring: #F78C46;
+  }
 }
 
 *,
@@ -155,6 +204,16 @@ body {
   text-decoration-thickness: 1px;
 }
 
+.frame-controls {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-inline-end: -0.55rem;
+  margin-block-start: -0.35rem;
+  flex: none;
+}
+
 .status-code {
   flex: none;
   white-space: nowrap;
@@ -162,7 +221,56 @@ body {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
-  padding-block-start: 0.2rem;
+}
+
+.theme-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  min-block-size: 2.5rem;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+.theme-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-to-light {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-to-dark {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-to-light {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-to-dark {
+    display: none;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-to-light {
+    display: inline-flex;
+  }
 }
 
 /* Central area: upper space reserved for the interactive 404 matrix, copy anchored cleanly beneath */
@@ -320,8 +428,15 @@ body {
 }
 
 :where(a:any-link, button):focus-visible {
-  outline: 3px solid var(--brand);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
+}
+
+@media (pointer: coarse) {
+  .theme-toggle {
+    inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
 }
 
 @media (max-width: 640px) {
@@ -358,7 +473,19 @@ body {
     border: 1px solid ButtonText;
   }
 
+  .theme-toggle {
+    border: 1px solid ButtonText;
+    color: ButtonText;
+  }
+
   :where(a:any-link, button):focus-visible {
     outline: 3px solid Highlight;
+  }
+}
+
+@media print {
+  :root,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: light;
   }
 }

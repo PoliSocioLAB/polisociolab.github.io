@@ -17,22 +17,68 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
   --font-sans: "Schibsted Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Daylight architectural paper + Facultad CPS UGR orange */
-  --paper: #F6F6F4;
-  --ink: #141619;
-  --muted: #525760;
-  --rule: #D6D8DC;
-  --rule-strong: #898F99;
+  /* Daylight architectural paper / dark obsidian + Facultad CPS UGR orange */
+  --paper: light-dark(#F6F6F4, #0F1216);
+  --ink: light-dark(#141619, #EEF1F6);
+  --muted: light-dark(#525760, #9BA5B5);
+  --rule: light-dark(#D6D8DC, #2D3542);
+  --rule-strong: light-dark(#898F99, #5F6A7D);
 
-  --brand: #B84408;
-  --brand-hover: #963605;
+  --brand: light-dark(#B84408, #C4490A);
+  --brand-hover: light-dark(#963605, #A83C06);
   --brand-fg: #FFFFFF;
+  --focus-ring: light-dark(#B84408, #F78C46);
 
   --edge: clamp(1.25rem, 0.7rem + 2.4vw, 3rem);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@supports not (color: light-dark(white, black)) {
+  :root {
+    --paper: #F6F6F4;
+    --ink: #141619;
+    --muted: #525760;
+    --rule: #D6D8DC;
+    --rule-strong: #898F99;
+    --brand: #B84408;
+    --brand-hover: #963605;
+    --focus-ring: #B84408;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+      --paper: #0F1216;
+      --ink: #EEF1F6;
+      --muted: #9BA5B5;
+      --rule: #2D3542;
+      --rule-strong: #5F6A7D;
+      --brand: #C4490A;
+      --brand-hover: #A83C06;
+      --focus-ring: #F78C46;
+    }
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    --paper: #0F1216;
+    --ink: #EEF1F6;
+    --muted: #9BA5B5;
+    --rule: #2D3542;
+    --rule-strong: #5F6A7D;
+    --brand: #C4490A;
+    --brand-hover: #A83C06;
+    --focus-ring: #F78C46;
+  }
 }
 
 *,
@@ -171,27 +217,77 @@ body {
   text-decoration-thickness: 1px;
 }
 
-/* Minimal understated motion control (WCAG 2.2.2) */
-.motion-toggle {
+/* Minimal understated controls: motion (WCAG 2.2.2) + theme toggle */
+.frame-controls {
   pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-inline-end: -0.55rem;
+  margin-block-start: -0.35rem;
+  flex: none;
+}
+
+.motion-toggle,
+.theme-toggle {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font: inherit;
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--muted);
   background: transparent;
   border: 1px solid transparent;
-  padding: 0.5rem 0.75rem;
-  margin-inline-end: -0.75rem;
-  margin-block-start: -0.35rem;
+  border-radius: 0;
   min-block-size: 2.5rem;
   cursor: pointer;
+  touch-action: manipulation;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-.motion-toggle:hover {
+.motion-toggle {
+  padding: 0.5rem 0.7rem;
+}
+
+.theme-toggle {
+  inline-size: 2.5rem;
+  padding: 0;
+}
+
+.motion-toggle:hover,
+.theme-toggle:hover {
   color: var(--ink);
   border-color: var(--rule-strong);
+}
+
+.theme-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-to-light {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-to-dark {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-to-light {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-to-dark {
+    display: none;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-to-light {
+    display: inline-flex;
+  }
 }
 
 /* Bottom architectural colophon */
@@ -269,7 +365,7 @@ body {
 
 /* Visible high-contrast keyboard focus */
 :where(a:any-link, button):focus-visible {
-  outline: 3px solid var(--brand);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -297,8 +393,13 @@ body {
 }
 
 @media (pointer: coarse) {
-  .motion-toggle {
+  .motion-toggle,
+  .theme-toggle {
     min-block-size: 2.75rem;
+  }
+
+  .theme-toggle {
+    inline-size: 2.75rem;
   }
 }
 
@@ -330,6 +431,24 @@ body {
   }
 }
 
+@media (max-width: 480px) {
+  .frame-top {
+    gap: 0.75rem;
+  }
+
+  .faculty-lockup {
+    gap: 0.65rem;
+  }
+
+  .frame-controls {
+    gap: 0.1rem;
+  }
+
+  .motion-toggle {
+    padding-inline: 0.5rem;
+  }
+}
+
 /* Windows High Contrast / Forced Colors */
 @media (forced-colors: active) {
   .chamber-canvas {
@@ -342,12 +461,20 @@ body {
     border: 1px solid HighlightText;
   }
 
-  .motion-toggle {
+  .motion-toggle,
+  .theme-toggle {
     border: 1px solid ButtonText;
     color: ButtonText;
   }
 
   :where(a:any-link, button):focus-visible {
     outline: 3px solid Highlight;
+  }
+}
+
+@media print {
+  :root,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: light;
   }
 }

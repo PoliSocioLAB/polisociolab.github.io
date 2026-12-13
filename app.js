@@ -7,6 +7,8 @@
   if (!ctx) return;
 
   const motionToggle = document.getElementById("motionToggle");
+  const frameTopEl = document.querySelector(".frame-top");
+  const frameBottomEl = document.querySelector(".frame-bottom");
 
   // Datos oficiales verificados:
   // - Población residente: INE, 1 de enero de 2025 (total Andalucía: 8.676.713 hab.)
@@ -29,7 +31,7 @@
   const TOTAL_SEATS = RAW_PROVINCES.reduce((acc, p) => acc + p.seats, 0); // 109
   const AVG_POP_PER_SEAT = Math.round(TOTAL_POP / TOTAL_SEATS); // 79.603
 
-  const COLORS = {
+  const LIGHT_COLORS = {
     paper: "#F6F6F4",
     plateBase: "#FFFFFF",
     ink: [20, 22, 25],
@@ -41,7 +43,44 @@
     gainText: "#0B5844",
     lossText: "#B84408",
     meridian: "rgba(20, 22, 25, 0.11)",
+    tintBase: 0.085,
+    tintHover: 0.075,
+    borderRest: 0.32,
+    borderReveal: 0.78,
+    seatRestAlpha: 0.32,
+    seatRevealAlpha: 0.85,
   };
+
+  const DARK_COLORS = {
+    paper: "#0F1216",
+    plateBase: "#171C23",
+    ink: [238, 241, 246],
+    muted: "#9BA5B5",
+    line: "#2E3745",
+    lineStrong: "#EEF1F6",
+    gain: [45, 196, 152], // Verde mineral luminoso sobre pizarra oscura
+    loss: [247, 140, 70], // Naranja Facultad CPS UGR adaptado a modo oscuro
+    gainText: "#5CD6B2",
+    lossText: "#F78C46",
+    meridian: "rgba(238, 241, 246, 0.12)",
+    tintBase: 0.13,
+    tintHover: 0.09,
+    borderRest: 0.24,
+    borderReveal: 0.78,
+    seatRestAlpha: 0.38,
+    seatRevealAlpha: 0.9,
+  };
+
+  const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function getPalette() {
+    const dark = window.poliSocioTheme?.getResolved
+      ? window.poliSocioTheme.getResolved() === "dark"
+      : colorSchemeQuery.matches;
+    return dark ? DARK_COLORS : LIGHT_COLORS;
+  }
+
+  let COLORS = getPalette();
 
   const reducedMotionQuery = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
@@ -168,8 +207,14 @@
     layout.narrow = narrow;
 
     const padX = clamp(width * 0.06, 18, 96);
-    const topClear = narrow ? 92 : 92;
-    const bottomClear = narrow ? 248 : 156;
+    const measuredTop = frameTopEl
+      ? Math.ceil(frameTopEl.getBoundingClientRect().bottom) + (narrow ? 12 : 10)
+      : 0;
+    const measuredBottom = frameBottomEl
+      ? Math.ceil(height - frameBottomEl.getBoundingClientRect().top) + (narrow ? 16 : 14)
+      : 0;
+    const topClear = Math.max(92, measuredTop);
+    const bottomClear = Math.max(narrow ? 248 : 156, measuredBottom);
     const availW = Math.max(260, width - padX * 2);
 
     layout.cx = width * 0.5;
@@ -429,7 +474,9 @@
     const r = Math.round(lerp(COLORS.ink[0], accentRgb[0], accentStrength));
     const g = Math.round(lerp(COLORS.ink[1], accentRgb[1], accentStrength));
     const b = Math.round(lerp(COLORS.ink[2], accentRgb[2], accentStrength));
-    const alpha = lerp(0.32, 0.85, accentStrength) + p.hover * 0.15;
+    const alpha =
+      lerp(COLORS.seatRestAlpha, COLORS.seatRevealAlpha, accentStrength) +
+      p.hover * 0.15;
 
     ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${clamp(alpha, 0, 1).toFixed(3)})`;
 
@@ -464,7 +511,7 @@
       ctx.fillRect(left, top, p.side, p.side);
 
       if (reveal > 0.01) {
-        const tintAlpha = reveal * (0.085 + p.hover * 0.075);
+        const tintAlpha = reveal * (COLORS.tintBase + p.hover * COLORS.tintHover);
         ctx.fillStyle = rgbaStr(accentRgb, tintAlpha);
         ctx.fillRect(left, top, p.side, p.side);
       }
@@ -472,7 +519,8 @@
       const borderR = Math.round(lerp(COLORS.ink[0], accentRgb[0], reveal));
       const borderG = Math.round(lerp(COLORS.ink[1], accentRgb[1], reveal));
       const borderB = Math.round(lerp(COLORS.ink[2], accentRgb[2], reveal));
-      const borderAlpha = p.hover > 0.1 ? 0.95 : lerp(0.32, 0.78, reveal);
+      const borderAlpha =
+        p.hover > 0.1 ? 0.95 : lerp(COLORS.borderRest, COLORS.borderReveal, reveal);
 
       ctx.strokeStyle = `rgba(${borderR}, ${borderG}, ${borderB}, ${borderAlpha.toFixed(3)})`;
       ctx.lineWidth = p.hover > 0.1 ? 1.75 : 1;
@@ -810,6 +858,18 @@
     }
   });
 
+  window.addEventListener("polisociolab:themechange", () => {
+    COLORS = getPalette();
+    render();
+  });
+
+  if (colorSchemeQuery.addEventListener) {
+    colorSchemeQuery.addEventListener("change", () => {
+      COLORS = getPalette();
+      render();
+    });
+  }
+
   window.addEventListener("resize", resize);
 
   resize();
@@ -817,6 +877,8 @@
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
+      computeLayout();
+      solveCartogramTargets(morph, true);
       render();
     });
   }
