@@ -228,9 +228,12 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 2.5rem;
+  min-inline-size: 5.2rem;
   min-block-size: 2.5rem;
-  padding: 0;
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: var(--muted);
   background: transparent;
   border: 1px solid transparent;
@@ -246,31 +249,27 @@ body {
 }
 
 .theme-option {
-  display: inline-flex;
+  display: none;
   align-items: center;
   justify-content: center;
+  gap: 0.35rem;
 }
 
-.theme-to-light {
-  display: none;
-}
-
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-to-dark {
-  display: none;
-}
-
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-to-light {
+.theme-state-auto {
   display: inline-flex;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-to-dark {
-    display: none;
-  }
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-state-auto,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-state-auto {
+  display: none;
+}
 
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-to-light {
-    display: inline-flex;
-  }
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-state-light {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-state-dark {
+  display: inline-flex;
 }
 
 /* Central area: upper space reserved for the interactive 404 matrix, copy anchored cleanly beneath */
@@ -434,8 +433,19 @@ body {
 
 @media (pointer: coarse) {
   .theme-toggle {
-    inline-size: 2.75rem;
     min-block-size: 2.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .theme-toggle {
+    inline-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    padding: 0;
+  }
+
+  .theme-label {
+    display: none;
   }
 }
 
