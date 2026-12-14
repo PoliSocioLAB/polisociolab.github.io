@@ -252,8 +252,8 @@ body {
 }
 
 .theme-toggle {
-  min-inline-size: 5.2rem;
-  padding: 0.5rem 0.65rem;
+  inline-size: 2.5rem;
+  padding: 0;
 }
 
 .motion-toggle:hover,
@@ -266,7 +266,6 @@ body {
   display: none;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
 }
 
 .theme-state-auto {
@@ -393,6 +392,10 @@ body {
   .theme-toggle {
     min-block-size: 2.75rem;
   }
+
+  .theme-toggle {
+    inline-size: 2.75rem;
+  }
 }
 
 /* Narrow viewports */
@@ -438,16 +441,6 @@ body {
 
   .motion-toggle {
     padding-inline: 0.5rem;
-  }
-
-  .theme-toggle {
-    inline-size: 2.75rem;
-    min-inline-size: 2.75rem;
-    padding: 0;
-  }
-
-  .theme-label {
-    display: none;
   }
 }
 

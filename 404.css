@@ -228,12 +228,9 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-inline-size: 5.2rem;
+  inline-size: 2.5rem;
   min-block-size: 2.5rem;
-  padding: 0.5rem 0.65rem;
-  font: inherit;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  padding: 0;
   color: var(--muted);
   background: transparent;
   border: 1px solid transparent;
@@ -252,7 +249,6 @@ body {
   display: none;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
 }
 
 .theme-state-auto {
@@ -433,19 +429,8 @@ body {
 
 @media (pointer: coarse) {
   .theme-toggle {
-    min-block-size: 2.75rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .theme-toggle {
     inline-size: 2.75rem;
-    min-inline-size: 2.75rem;
-    padding: 0;
-  }
-
-  .theme-label {
-    display: none;
+    min-block-size: 2.75rem;
   }
 }
 
