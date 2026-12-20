@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://polisociolab.github.io/sitemap.xml
